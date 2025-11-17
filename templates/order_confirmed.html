@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed! 🎉</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='order_confirmed.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+            <nav>
+                <a href="{{ url_for('index_page') }}">Home</a>
+                <a href="{{ url_for('shop_now_page') }}">Shop Now</a>
+                <a href="{{ url_for('cart_page') }}">Cart</a>
+                <a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container content-block">
+            <div class="confirmation-box">
+                <i class="fas fa-check-circle"></i>
+                <h2>Thank You, {{ current_user.username }}!</h2>
+                <p>Your order has been confirmed and payment was successful. We will process your supplements immediately.</p>
+
+                <div class="order-details-summary">
+                    <div class="detail-item">
+                        <span>Order Status:</span>
+                        <span><strong>Paid & Confirmed</strong></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Transaction ID:</span>
+                        <span class="monospace-text">{{ transaction_id }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Date Processed:</span>
+                        <span>{{ now.strftime('%B %d, %Y at %I:%M %p') }}</span>
+                    </div>
+                    <div class="detail-item total-paid">
+                        <span>Total Paid:</span>
+                        <span>₱ {{ "%.2f"|format(total) }}</span>
+                    </div>
+                </div>
+
+                <div class="action-links">
+                    <a href="{{ url_for('shop_now_page') }}" class="back-to-shop">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 LLOYD'S Fitness Supplement Store. Fueling Your Performance.</p>
+    </footer>
+</body>
+</html>

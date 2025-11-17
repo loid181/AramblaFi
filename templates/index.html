@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lloyd's Fitness Supplement Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+
+        <nav>
+
+            <a href="{{ url_for('shop_now_page') }}">SHOP NOW</a>
+            <a href="{{ url_for('about_page') }}">ABOUT US</a>
+            <a href="{{ url_for('faq_page') }}">FAQ</a>
+
+
+
+        </nav>
+
+    </header>
+
+    <main>
+        <section id="bestsellers" class="content-block">
+            <h2> BEST SELLERS! </h2>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/1.jpg') }}" alt="Product Image 1" onerror="this.src='https://placehold.co/400x300/1e293b/ffffff?text=Image+Missing';">
+                    <p class="product-title">LGS Performance Boost Bottle</p>
+                    <p class="product-description">Hydration and energy for peak workouts.</p>
+                    <p class="product-price">₱ 500.00</p>
+
+                </div>
+
+                <div class="product-card">
+                   <img src="{{ url_for('static', filename='images/sio.jpg') }}" alt="Protein Isolate SIO" onerror="this.src='https://placehold.co/400x300/1e293b/ffffff?text=Image+Missing';">
+                    <p class="product-title">Ultra Whey Protein Isolate</p>
+                    <p class="product-description">Fast-absorbing protein for muscle recovery.</p>
+                    <p class="product-price">₱1,599.00</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/ami.jpg') }}" alt="Amino Acids AMI" onerror="this.src='https://placehold.co/400x300/1e293b/ffffff?text=Image+Missing';">
+                    <p class="product-title">Essential Amino Acids (EAA)</p>
+                    <p class="product-description">Key nutrients to prevent muscle breakdown.</p>
+                    <p class="product-price">₱700.00</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2025 FITNESS SUPPLEMENT STORE. Fueling Your Performance.</p>
+    </footer>
+
+</body>
+</html>

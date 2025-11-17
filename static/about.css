@@ -1,0 +1,99 @@
+/* Filename: about.css */
+
+.content-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Section Styling */
+.mission-section, .difference-section {
+    margin-bottom: 40px;
+    padding: 20px;
+    /* Changed to a darker black for more contrast behind text */
+    background-color: #000000; /* Pure black */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color); /* Added border for definition */
+}
+
+.mission-section h2, .difference-section h2 {
+    /* Override h2 styles from style.css for better section integration */
+    text-align: left;
+    margin-top: 0;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--primary-color);
+    font-size: 1.8em;
+    color: var(--primary-color); /* Ensure heading color is prominent */
+}
+
+.mission-section p, .difference-section p {
+    line-height: 1.7;
+    color: #ccc; /* Lighter grey for text on dark background */
+}
+
+.mission-section p strong {
+    color: var(--primary-color);
+}
+
+/* Value Cards Layout */
+.value-cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    margin-top: 50px;
+    flex-wrap: wrap; /* Added for better responsiveness on smaller screens */
+}
+
+/* Individual Value Card */
+.value-card {
+    /* Changed to a darker black for more contrast behind text */
+    background-color: #000000; /* Pure black */
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    flex: 1 1 calc(33.333% - 20px); /* Adjust flex basis to account for gap, ensures 3 per row */
+    text-align: center;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 15px rgba(255, 195, 0, 0.2); /* Subtle glow on hover */
+}
+
+.value-card i {
+    font-size: 3.5em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.value-card h3 {
+    color: var(--text-color); /* Ensure heading color is prominent */
+    font-size: 1.4em;
+    margin-top: 0;
+}
+
+.value-card p {
+    color: #aaa; /* Slightly lighter grey for text */
+    font-size: 0.95em;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .value-cards {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .value-card {
+        flex: 1 1 100%; /* Stack cards vertically */
+    }
+
+    .mission-section h2, .difference-section h2 {
+        font-size: 1.6em;
+    }
+}

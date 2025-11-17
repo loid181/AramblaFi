@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Lloyd's Fitness Supplement Store</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+        <nav>
+            <a href="{{ url_for('index_page') }}">Home</a>
+            <a href="{{ url_for('shop_now_page') }}">Shop Now</a>
+            <a href="{{ url_for('about_page') }}" class="active">About Us</a>
+            <a href="{{ url_for('faq_page') }}">FAQ</a>
+            <a href="{{ url_for('cart_page') }}">Cart (0)</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-container">
+            <div class="mission-section">
+                <h2>💪 Our Mission: Fueling Your Domination</h2>
+                <p>
+                    At **"LLOYD'S Fitness Supplement Store"**, we believe that true fitness starts with superior fuel. Founded on the principle of providing high-quality, scientifically-backed supplements, our mission is simple: to empower every athlete, bodybuilder, and fitness enthusiast to break limits and achieve peak performance. We are dedicated to cutting through the industry hype and delivering only products that genuinely help you achieve your strength, endurance, and wellness goals.
+                </p>
+            </div>
+
+            <div class="difference-section">
+                <h2>✨ The LLOYD'S Difference</h2>
+                <p>
+                    What sets us apart is our relentless focus on **transparency**. Every ingredient in our products is listed clearly, without proprietary blends hiding questionable fillers. We source only the purest, most potent ingredients, ensuring that every protein powder, pre-workout, and essential amino acid blend meets the highest standards of potency and safety.
+                </p>
+            </div>
+
+            <div class="value-cards">
+                <div class="value-card">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Scientifically Backed</h3>
+                    <p>Every supplement is formulated based on clinical research and proven dosages, not fleeting trends.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-flask"></i>
+                    <h3>Triple-Tested Purity</h3>
+                    <p>Rigourously tested by third-party labs to guarantee freedom from banned substances and contaminants.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community Focus</h3>
+                    <p>We're here to support your journey with expert advice and a growing network of dedicated athletes.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 LLOYD'S Fitness Supplement Store. Fueling Your Performance.</p>
+    </footer>
+</body>
+</html>

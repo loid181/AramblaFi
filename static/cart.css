@@ -1,0 +1,96 @@
+/* Cart Table Styling */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden; /* Ensures rounded corners apply to borders */
+}
+
+.cart-table thead {
+    background-color: #333;
+    color: white;
+}
+
+.cart-table th, .cart-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    color: #333; /* Explicitly set text color to dark gray for visibility on light backgrounds */
+}
+
+.cart-table tbody tr:hover {
+    background-color: #f5f5f5;
+}
+
+/* Total Row Styling */
+.cart-table tfoot {
+    font-weight: bold;
+    background-color: #f9f9f9;
+}
+
+.cart-table tfoot td {
+    border-top: 2px solid #333;
+    font-size: 1.1em;
+    color: #333; /* Ensure total label and amount text is also dark */
+}
+
+.total-label {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.total-amount {
+    color: #610000;
+}
+
+/* Checkout Actions */
+.checkout-actions {
+    display: flex;
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.add-to-cart, .continue-shopping {
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s, transform 0.1s;
+    text-align: center;
+    cursor: pointer;
+    white-space: nowrap; /* Prevent buttons from wrapping text */
+}
+
+/* "Proceed to Checkout" Button (Primary) */
+.add-to-cart {
+    background-color: #610000;
+    color: white;
+    border: none;
+}
+
+.add-to-cart:hover {
+    background-color: #800000;
+    transform: translateY(-1px);
+}
+
+/* "Continue Shopping" Button (Secondary) */
+.continue-shopping {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.continue-shopping:hover {
+    background-color: #e0e0e0;
+}
+
+.empty-cart-message {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2em;
+    color: #555;
+}

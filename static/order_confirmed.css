@@ -1,0 +1,95 @@
+/* --- ORDER CONFIRMATION PAGE STYLES --- */
+
+.confirmation-box {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #d4edda;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.confirmation-box h2 {
+    color: #28a745; /* Success Green */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.confirmation-box i {
+    font-size: 3em;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+/* Style for the main paragraph text */
+.confirmation-box p {
+    color: #000; /* Black color for the main description */
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.order-details-summary {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+    color: #000; /* Black color for all text labels in detail-item */
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.detail-item.total-paid {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #28a745;
+}
+
+/* Specific styling for the "Paid & Confirmed" text */
+.detail-item span strong {
+    color: #28a745; /* Keep the bold "Paid & Confirmed" text green for emphasis */
+}
+
+/* Style for the transaction ID */
+.monospace-text {
+    font-family: monospace;
+    color: #333;
+}
+
+/* Style for the Total Paid amount */
+.total-paid span:last-child {
+    color: #d9534f;
+}
+
+/* Action buttons at the bottom */
+.action-links {
+    margin-top: 30px;
+}
+
+.action-links a {
+    padding: 10px 20px;
+    margin: 0 auto; /* Center the button */
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+
+.action-links .back-to-shop {
+    background-color: #6c757d;
+    color: white;
+}
+
+.action-links .back-to-shop:hover {
+    background-color: #5a6268;
+}

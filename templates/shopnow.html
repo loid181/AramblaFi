@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLOYD'S Fitness Store - Shop Now</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleshopnow.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+        <nav>
+            <a href="{{ url_for('index_page') }}">Home</a>
+            <a href="{{ url_for('shop_now_page') }}" class="active">Shop Now</a>
+            <a href="{{ url_for('about_page') }}">About Us</a>
+            <a href="{{ url_for('faq_page') }}">FAQ</a>
+            <a href="{{ url_for('cart_page') }}">Cart </a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-block">
+            <h2>ALL PRODUCTS</h2>
+
+            <div class="product-grid">
+                {% for id, product in products.items() %}
+                <div class="product-card">
+                    <a href="{{ url_for('product_detail_page', product_id=id) }}" class="product-link">
+                        <img src="{{ url_for('static', filename='images/' + product.image) }}"
+                             alt="{{ product.name }}"
+                             onerror="this.src='https://placehold.co/400x300/1e293b/ffffff?text=Image+Missing';">
+                        <div class="product-details">
+                            <div class="product-title">{{ product.name }}</div>
+                            <div class="product-description">{{ product.short_desc }}</div>
+                        </div>
+                    </a>
+
+                    <div class="price-and-form-group">
+                        {% set base_price = product.prices.values() | min %}
+                        <div class="product-price">P {{ "%.2f" | format(base_price) }} <span class="price-label">(Base Price)</span></div>
+
+                        <form action="{{ url_for('add_to_cart', product_id=id) }}" method="POST">
+                            <input type="hidden" name="product_id" value="{{ id }}">
+                            <div class="input-group">
+                                <label for="quantity-{{ id }}">Quantity:</label>
+                                <input type="number" id="quantity-{{ id }}" name="quantity" value="1" min="1" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="size-{{ id }}">Size/Flavor:</label>
+                                <select id="size-{{ id }}" name="size">
+                                    {% for size, price in product.prices.items() %}
+                                        <option value="{{ size }}">{{ size }} (P {{ "%.2f" | format(price) }})</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <button type="submit" class="add-to-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+                </div>
+            </div>
+        </main>
+
+    <footer>
+        <p>© 2025 LLOYD'S Fitness Supplement Store. Fueling Your Performance.</p>
+    </footer>
+</body>
+</html>

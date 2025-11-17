@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Lloyd's Fitness Supplement Store</title>
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- LINK TO EXTERNAL CSS (All styles are here) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='faq.css') }}">
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+            <nav>
+                <a href="{{ url_for('index_page') }}">Home</a>
+                <a href="{{ url_for('shop_now_page') }}">SHOP NOW</a>
+                <a href="{{ url_for('about_page') }}">ABOUT US</a>
+                <a href="{{ url_for('faq_page') }}" class="active">FAQ</a>
+                <!-- Conditional navigation for Flask-Login -->
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('cart_page') }}">CART</a>
+                    <a href="{{ url_for('logout') }}">LOGOUT</a>
+                {% else %}
+                    <a href="{{ url_for('login_page') }}">LOGIN</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="faq-section" class="content-block">
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+
+            <div class="accordion">
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        How long does shipping take? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Standard shipping usually takes 3-5 business days within the region. Expedited options are available at checkout. We process all orders within 24 hours.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        What is your return policy? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>We offer a 30-day money-back guarantee on all unopened products. If you are not satisfied, please contact our support team to initiate a return or exchange.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        Are your supplements third-party tested? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Yes, quality and transparency are our top priorities. All products are manufactured in GMP-certified facilities and rigorously tested by independent third-party labs to ensure purity and potency.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        What is the difference between Whey Isolate and Concentrate? <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Whey Isolate undergoes extra processing to remove most of the fat and lactose, resulting in a protein that is typically 90%+ pure. Concentrate is less processed, containing slightly more fat, carbs, and lactose (usually 70-80% protein).</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Lloyd's Fitness Supplement Store</p>
+    </footer>
+
+    <!-- All JavaScript is at the bottom for performance -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const headers = document.querySelectorAll('.accordion-header');
+
+            headers.forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.closest('.accordion-item');
+                    const content = item.querySelector('.accordion-content');
+                    const icon = header.querySelector('i');
+
+                    // Close all other items
+                    document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                        if (activeItem !== item) {
+                            activeItem.classList.remove('active');
+                            activeItem.querySelector('.accordion-content').style.maxHeight = "0";
+                            activeItem.querySelector('i').classList.replace('fa-chevron-up', 'fa-chevron-down');
+                        }
+                    });
+
+                    // Toggle the clicked item
+                    item.classList.toggle('active');
+
+                    // Toggle the content height for smooth animation
+                    if (item.classList.contains('active')) {
+                        // Set max height dynamically to enable the CSS transition
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.classList.replace('fa-chevron-down', 'fa-chevron-up');
+                    } else {
+                        content.style.maxHeight = "0";
+                        icon.classList.replace('fa-chevron-up', 'fa-chevron-down');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Cart Table Styling */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.cart-table th, .cart-table td {
+    padding: 15px;
+    border-bottom: 1px solid #333;
+    text-align: left;
+}
+
+.cart-table th {
+    /* Assumes var(--primary-color) is defined in a preceding CSS file (like style.css) */
+    background-color: var(--primary-color);
+    color: white !important; /* Force the header text color to white */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cart-table tbody tr:hover {
+    background-color: #2a2a2a;
+}
+
+.cart-table tfoot td {
+    border-top: 3px solid var(--primary-color);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.total-label {
+    text-align: right;
+}
+
+.total-amount {
+    /* Assumes var(--secondary-color) is defined in a preceding CSS file */
+    color: var(--secondary-color);
+}
+
+/* Checkout and Actions Styling */
+.checkout-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.continue-shopping {
+    padding: 10px 20px;
+    border-radius: 6px;
+    background-color: #555;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.continue-shopping:hover {
+    background-color: #777;
+}
+
+.empty-cart-message {
+    margin-top: 40px;
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+.empty-cart-message a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}

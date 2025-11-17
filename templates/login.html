@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lloyd's Fitness Store - Login & Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+    <header>
+        <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+    </header>
+
+    <main>
+        <section id="auth-section" class="content-block">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button id="login-tab" class="active-tab">LOGIN</button>
+                    <button id="register-tab">REGISTER</button>
+                </div>
+
+                <form id="login-form" class="auth-form active" method="POST" action="/login">
+                    <h2>Login to Your Account</h2>
+
+                    {% if login_error %}
+                        <p style="color: red; font-weight: bold;">{{ login_error }}</p>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+
+
+                <form id="register-form" class="auth-form" method="POST" action="/register">
+                    <h2>Create Your Account</h2>
+
+                    {% if register_error %}
+                        <p style="color: red; font-weight: bold;">{{ register_error }}</p>
+                    {% elif success_message %}
+                        <p style="color: green; font-weight: bold;">{{ success_message }}</p>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" name="username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" name="password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="auth-btn">Register</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 FITNESS SUPPLEMENT STORE. Fueling Your Performance.</p>
+    </footer>
+
+    <script>
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        // Function to set the active form based on a message from the server
+        function checkServerMessages() {
+            // Check if a registration error or success message exists
+            const hasRegisterMessage = document.querySelector('.auth-form:not(.active) p[style*="color: red"], .auth-form:not(.active) p[style*="color: green"]');
+
+            if (hasRegisterMessage) {
+                // If a register message is present, switch to the register view
+                registerTab.click();
+            }
+        }
+
+        // Event listener for the LOGIN tab click
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active-tab');
+            registerTab.classList.remove('active-tab');
+            loginForm.classList.add('active');
+            registerForm.classList.remove('active');
+        });
+
+        // Event listener for the REGISTER tab click
+        registerTab.addEventListener('click', () => {
+            registerTab.classList.add('active-tab');
+            loginTab.classList.remove('active-tab');
+            registerForm.classList.add('active');
+            loginForm.classList.remove('active');
+        });
+
+        // Run the check when the page loads
+        checkServerMessages();
+    </script>
+</body>
+</html>

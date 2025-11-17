@@ -1,0 +1,61 @@
+/* --- VARIABLES --- */
+:root {
+    --primary-red: #ff0000;
+    --primary-dark: #000000;
+    --secondary-light: #fff;
+    --accent-gray: #1a1a1a;
+    --text-color: #e0e0e0;
+}
+
+/* --- BASIC LAYOUT & FONT --- */
+body {
+    background-color: var(--primary-dark);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- HEADER STYLES --- */
+header {
+    background-color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-red);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+}
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+header h1 {
+    color: var(--primary-red);
+    text-shadow: 0 0 10px var(--primary-red);
+    font-size: 1.5rem;
+    margin: 0;
+}
+nav a {
+    color: var(--secondary-light);
+    text-decoration: none;
+    margin-left: 25px;
+    transition: color 0.2s;
+}
+nav a:hover, nav a.active {
+    color: var(--primary-red);
+}
+
+/* --- FOOTER STYLES --- */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 60px;
+    color: #888;
+}
+

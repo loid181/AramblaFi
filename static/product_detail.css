@@ -1,0 +1,101 @@
+/* --- PRODUCT DETAIL PAGE STYLES --- */
+
+/* Main layout container */
+.product-detail-container {
+    padding: 40px;
+}
+
+/* Two-column grid for image and main details */
+.product-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* 1 part for image, 2 parts for details */
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Product image styling */
+.main-product-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Product details text */
+.product-info-details h2 {
+    margin-top: 0;
+    font-size: 2.5em;
+}
+
+/* New H3 styling for Product Description title */
+.product-info-details h3 {
+    font-size: 1.2em;
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.long-description {
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Price and form separation */
+.price-and-form-group {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+/* Highlight the price */
+.product-price {
+    font-size: 1.8em;
+    color: #d9534f; /* A strong red/maroon color for emphasis */
+    font-weight: bold;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+/* Reviews Section */
+.reviews-section {
+    margin-top: 40px;
+}
+
+.reviews-section h3 {
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+/* Individual review card */
+.review-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    background-color: #f9f9f9;
+    /* Ensure the entire card text is black */
+    color: #000;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Review comment text */
+.review-comment {
+    /* Ensure the comment text is black */
+    color: #000;
+}
+
+/* Star rating color */
+.review-rating i {
+    color: gold;
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleshopnow.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='cart.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>LLOYD'S FITNESS SUPPLEMENT STORE</h1>
+            <nav>
+                <a href="{{ url_for('index_page') }}">Home</a>
+                <a href="{{ url_for('shop_now_page') }}">Shop Now</a>
+                <a href="{{ url_for('cart_page') }}" class="active">Cart ({{ cart_items|length }})</a>
+                <a href="{{ url_for('logout') }}">Logout ({{ current_user.username }})</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container content-block">
+            <h2>Your Shopping Cart</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <p class="flash-message flash-{{ category }}">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% if cart_items %}
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Size/Variant</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in cart_items %}
+                            <tr>
+                                <td>{{ item.product_name }}</td>
+                                <td>{{ item.product_size }}</td>
+                                <td>₱ {{ "%.2f"|format(item.product_price) }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>₱ {{ "%.2f"|format(item.product_price * item.quantity) }}</td>
+
+                                <td>
+                                    <form action="{{ url_for('remove_from_cart', item_id=item.id) }}" method="POST" class="remove-form">
+                                        <button type="submit" class="remove-button" title="Remove Item">
+                                            <i class="fas fa-trash-alt"></i> Remove
+                                        </button>
+                                    </form>
+                                </td>
+
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="5" class="total-label">Total:</td>
+                            <td class="total-amount">₱ {{ "%.2f"|format(total) }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="checkout-actions">
+                    <a href="{{ url_for('checkout_page') }}" class="add-to-cart">Proceed to Checkout</a>
+                    <a href="{{ url_for('shop_now_page') }}" class="continue-shopping">Continue Shopping</a>
+                </div>
+            {% else %}
+                <p class="empty-cart-message">Your cart is empty! <a href="{{ url_for('shop_now_page') }}">Start shopping now.</a></p>
+            {% endif %}
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 FITNESS SUPPLEMENT STORE. Fueling Your Performance.</p>
+    </footer>
+</body>
+</html>
